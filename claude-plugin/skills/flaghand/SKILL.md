@@ -120,7 +120,8 @@ provider-only person can remove their sole provider identity and recover through
 stored method must remain. The primary-email identity itself cannot be removed. Alternative emails can be linked but
 do not replace the primary address. Adding a method
 needs existing-passkey step-up; its authorization lasts five minutes even if its email proof lasts ten, and proving
-the primary inbox through this explicit linking flow does not reset prior access. The last passkey cannot be removed.
+the primary inbox through this explicit linking flow does not reset prior access. Adding a first passkey from an older
+sign-in, and removing the only one, each take a code emailed to the account.
 Recovery through a linked method or primary email ends in adding a passkey on this device; a session alone cannot
 add another passkey while the account has one or delete an account. No-passkey deletion needs a fresh single-use
 `delete` proof bound to the owner session and workspace, not an ordinary sign-in. These are person-session operations,
