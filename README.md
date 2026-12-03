@@ -133,7 +133,7 @@ replacement token, not a new account.
 `media` and `request-approval`; the owner can revoke the app in Settings › Agents.
 
 **Existing owners can also provide a token.** The owner creates one in the desk, Settings › Agents › Create token
-(`https://app.flaghand.com/agents`), with those four scopes already chosen and their passkey, or an emailed code. It is shown once.
+(`https://app.flaghand.com/settings#agents`), with those four scopes already chosen and their passkey, or an emailed code. It is shown once.
 [Save it for later sessions](https://app.flaghand.com/docs/setup#save-and-rediscover-access), never in a draft, note, chat message, command argument or
 shared log. Only the owner can add `connections` (start connecting accounts), `cancel`, `billing`, `webhooks` or
 `calendar`; a token can't create another token.
