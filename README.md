@@ -14,7 +14,7 @@ agent asks you through Flaghand, not in chat, before anything posts right now.
 ## At a glance
 
 **What is Flaghand?** One hosted MCP server, CLI and HTTP API for drafting, checking and scheduling social posts with
-an AI agent, plus a web desk with every post on one schedule. Previews are drawn the way each network shows
+an AI agent, plus Posts, one web page with every post on one schedule. Previews are drawn the way each network shows
 the post. Made by Trellisbyte LLC.
 
 **Which networks?**
@@ -132,7 +132,7 @@ replacement token, not a new account.
 [chat-app guide](https://app.flaghand.com/docs/chat.md), without asking which kind of account the person has. OAuth grants `read`, `drafts`,
 `media` and `request-approval`; the owner can revoke the app in Settings › Agents.
 
-**Existing owners can also provide a token.** The owner creates one in the desk, Settings › Agents › Create token
+**Existing owners can also provide a token.** The owner creates one in Settings › Agents › Create token
 (`https://app.flaghand.com/settings#agents`), with those four scopes already chosen and their passkey, or an emailed code. It is shown once.
 [Save it for later sessions](https://app.flaghand.com/docs/setup#save-and-rediscover-access), never in a draft, note, chat message, command argument or
 shared log. Only the owner can add `connections` (start connecting accounts), `cancel`, `billing`, `webhooks` or
@@ -746,7 +746,7 @@ only they authorize it on the platform's own consent screen. Settings is the fal
   sees the workspace and its owner and presses Continue.
   They sign in on the platform and allow Flaghand.
   Do not name or guess any button on the page.
-- Without it, ask them to connect the account in the desk, from its accounts menu or Settings.
+- Without it, ask them to connect the account in Settings.
 
 **After handing off the URL, wait for that attempt without asking the person to report completion.** Keep its
 `attempt_id`; a pending attempt is not a reason to create another link. The consent callback tells the person to go
@@ -778,7 +778,7 @@ saved preview name, handle, picture and X badge/Premium edits; manual headline, 
 
 X logins renew themselves, using the app that issued each login. New X connections use Flaghand's publishing app
 and never request DM access. LinkedIn connects a personal profile (`w_member_social`), not a company page. Its logins last
-60 days; `listConnections` and `getSetup` expose the saved `expires_at`. The desk and setup warn a week ahead, and
+60 days; `listConnections` and `getSetup` expose the saved `expires_at`. The app and setup warn a week ahead, and
 `getSetup.next` points to `startConnection` with the pinned account when the intended login is ending or has lapsed
 (or directs the person to Settings if the token lacks `connections`).
 This is advice, not a new posting gate. Accounts that LinkedIn gives
@@ -834,7 +834,7 @@ owner's machine; `--submit` sends only style statistics, never the archive or it
 
 The operation id is also the MCP tool's name. MCP says how to call it: `listed` is in the default tool list,
 `callReadOperation` or `callWriteOperation` runs it by id, and `not for agents` needs the person's session and any
-required fresh proof in the desk; no agent token can call it.
+required fresh proof in the app; no agent token can call it.
 
 | Operation | HTTP | CLI | MCP | Scopes | Does |
 | --- | --- | --- | --- | --- | --- |

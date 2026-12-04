@@ -169,7 +169,7 @@ They get only `read`, `drafts`, `media` and `request-approval`. Every MCP reques
 For shell/HTTP clients while sign-up is open, the sign-up link is the path whether or not the person already has an account: an existing
 owner signs in with a configured method, types the code `for_person` ends with and explicitly allows this agent, and `claimSignup`
 returns a token with those four scopes.
-While it is closed, an existing owner creates a workspace token with those four scopes in the desk. Keep the token
+While it is closed, an existing owner creates a workspace token with those four scopes in Settings › Agents. Keep the token
 in secret storage, never in a draft, note, command argument or shared log. Write `claimSignup`'s
 answer to a private file before printing anything. If its token is lost anyway, claim again with the same code within
 7 days of registration or Allow: the answer has an `approve_url` for the person (a workspace owner taps Reissue), then
@@ -217,7 +217,7 @@ creates a new Checkout. Relay `consent_url`, billing recovery links and `portal_
 Do not improvise the trial, price or cancellation terms.
 An existing past-due plan returns `openBillingPortal` instead: give them `portal_url` to update payment, not a second subscription.
 Without those scopes,
-the owner uses Settings or Billing in the desk. A matching open Checkout is reused, not replaced while they are
+the owner uses Settings › Billing. A matching open Checkout is reused, not replaced while they are
 entering their card. Read setup again after the connection attempt is `connected` or payment finishes. Advice never
 replaces draft checks or passkey approval.
 
@@ -460,7 +460,7 @@ share these operations; [examples](https://app.flaghand.com/docs/schedule-and-re
   `urn:li:organization:<numeric-id>` to supply; never guess an ID, scrape a page or invent people tags.
   Details: [drafts and media](https://app.flaghand.com/docs/drafts-and-media.md#find-a-linkedin-companys-organization-urn).
 - Any edit to an approved snapshot voids its approval. Read its state and explain that consequence before changing it.
-  `owner_session_required` or `approval_required` means the owner must act in the desk, not that you should escalate
+  `owner_session_required` or `approval_required` means the owner must act on Posts, not that you should escalate
   credentials. API tokens cannot gain passkey approval or immediate posting powers.
 - Errors include `code` and `message` (HTTP: `{ "error": { "code": "…", "message": "…" } }`), and may include
   `next_step` with the owner's add-card/billing link. Explain the message and resolve the stated problem; do not
