@@ -160,7 +160,7 @@ link, and collect a token when they finish. The response never says whether the 
    while a sign-up is pending, makes a fresh link, code and claim code; it doesn't invalidate earlier links.
 3. Relay `for_person` unchanged alongside `signup_url`; do not invent prices or substitute payment instructions.
    A new customer completes sign-up with Google or an email link or code, then reaches
-   `/welcome` and returns to you. Sign-up has no Checkout or card step and creates no Stripe customer. Google/email
+   the welcome sheet on Posts and returns to you. Sign-up has no Checkout or card step and creates no Stripe customer. Google/email
    sign-up, when configured, needs no passkey; the first approval creates one if needed. An existing
    owner signs in with a configured method, chooses a workspace they own, types the code from `for_person` and
    explicitly clicks **Allow**, with their passkey or, if they have none, a code emailed to them. A missing or wrong
@@ -213,7 +213,7 @@ explicitly Allow the agent, with only the four OAuth scopes. Two pending links s
 tab: the first creates the account, the second uses sign-in, its own `user_code` and Allow, and each agent claims its own code. None creates a second account,
 subscription, trial or free-start window. [Interrupted sign-up and durable Checkout](https://app.flaghand.com/docs/billing.md#picking-up-an-interrupted-sign-up).
 
-When the plan is ready, give the person its `approval_url`, not a separate up-front payment task. On `/approve` they
+When the plan is ready, give the person its `approval_url`, not a separate up-front payment task. On its approval sheet they
 see the plan, price and estimated first-charge timing. When staged Managed Payments is enabled, they tick the
 initially unticked renewal-consent box here before opening Stripe Checkout; that billing consent needs no passkey.
 They return for the separate normal passkey post approval. If they have no passkey, that same sheet first creates one, then makes the separate
@@ -234,7 +234,7 @@ For a separate `startCheckout`, relay `for_person` unchanged with `consent_url` 
 `checkout_url`. The staged `STRIPE_MANAGED_PAYMENTS` switch covers recurring plans, card/Link prepaid plans and credit
 packs: configured test keys default on unless `"false"`; live keys require `"true"`. This is not a claim of live
 activation. When enabled, API/MCP/WebMCP subscription requests with omitted `pay_with` or `pay_with:"card"` return the Flaghand
-person renewal-consent link, never a direct Checkout. The person ticks the box on Billing or `/approve` without a
+person renewal-consent link, never a direct Checkout. The person ticks the box on Billing or the approval sheet without a
 billing passkey. Managed Payments Checkout has no Stripe renewal checkbox or custom renewal text. When disabled,
 ordinary card Checkout retains its existing Stripe consent flow.
 
@@ -820,8 +820,8 @@ currently off in production** because its import and retention settings have not
 When enabled, `requestVoiceBootstrap` (`POST …/voice/bootstrap`, `drafts` scope) with
 `{"connection_id":"con_…"}` requests the connected X account's recent original posts, excluding replies and reposts.
 MCP: discover the operation, then `callWriteOperation` with `operation_id: "requestVoiceBootstrap"`. CLI:
-`flaghand voice request-bootstrap --connection-id con_… --json`. Give the owner its `confirm_url`; only they confirm in
-the desk. It spends workspace credits after that confirmation (default: up to 200 posts and 200 credits; a needed
+`flaghand voice request-bootstrap --connection-id con_… --json`. Give the owner its `confirm_url`; only they confirm it
+on Posts. It spends workspace credits after that confirmation (default: up to 200 posts and 200 credits; a needed
 account lookup adds credits). Read the actual `planned.max_credits` before the owner confirms; lower `voice_posts`
 through `updateAutomation` if desired. A later bootstrap reads only newer posts. Read `listVoiceSourcePosts`
 (`origin: "x_timeline"`) and create evidence-backed lessons; importing alone does not invent voice lessons.
