@@ -64,8 +64,7 @@ with `free_until` (or null if the free start does not expire) and `can_post: fal
 creation and OAuth Allow work without a card. Approval, scheduling, posting, best-times refresh and automatic insights
 reads do not. Connecting and explicit connection verification are unchanged; reading stored results does not start new X reads.
 Do not wait for billing before drafting while the workspace is `starting`.
-If the owner asks why the desk's post button says "Add a card to post", "Restart to post" or "Update card to post",
-that is billing's next step: send the draft's `approval_url` (it opens the card step and returns for the passkey), or
+If the owner asks why Posts says **Add a card**, **Restart** or **Update card**, that is billing's next step: send the draft's `approval_url` (it opens the card step and returns for the passkey), or
 `openBillingPortal`'s `portal_url` when payment failed.
 
 If the free start expires without a card, the workspace is `lapsed`: read, export and starting billing still work, but
